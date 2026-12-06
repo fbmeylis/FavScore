@@ -7,12 +7,12 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="12dp"
-    android:paddingTop="7dp"
+    android:paddingTop="9dp"
     android:paddingEnd="10dp"
-    android:paddingBottom="7dp">
+    android:paddingBottom="9dp">
 
     <LinearLayout
-        android:layout_width="68dp"
+        android:layout_width="76dp"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:textColor="@color/txt"
-            android:textSize="11sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
@@ -32,7 +32,7 @@
             android:ellipsize="end"
             android:singleLine="true"
             android:textColor="@color/txt2"
-            android:textSize="10sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -47,13 +47,13 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingTop="1dp"
-                android:paddingBottom="1dp">
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
 
                 <ImageView
                     android:id="@+id/m_home_logo"
-                    android:layout_width="17dp"
-                    android:layout_height="17dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_marginEnd="6dp"
                     android:scaleType="fitCenter" />
 
@@ -65,17 +65,17 @@
                     android:ellipsize="end"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/m_home_score"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:minWidth="16dp"
+                    android:minWidth="20dp"
                     android:gravity="end"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="14sp"
+                    android:textSize="19sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -84,13 +84,13 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingTop="1dp"
-                android:paddingBottom="1dp">
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
 
                 <ImageView
                     android:id="@+id/m_away_logo"
-                    android:layout_width="17dp"
-                    android:layout_height="17dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_marginEnd="6dp"
                     android:scaleType="fitCenter" />
 
@@ -102,17 +102,17 @@
                     android:ellipsize="end"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/m_away_score"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:minWidth="16dp"
+                    android:minWidth="20dp"
                     android:gravity="end"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="14sp"
+                    android:textSize="19sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -124,13 +124,13 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:gravity="center"
-        android:minWidth="40dp"
+        android:minWidth="46dp"
         android:paddingStart="6dp"
         android:paddingTop="2dp"
         android:paddingEnd="6dp"
         android:paddingBottom="2dp"
         android:singleLine="true"
         android:textColor="@color/accent"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold" />
 </LinearLayout>

@@ -10,7 +10,7 @@
     android:paddingEnd="10dp"
     android:paddingBottom="10dp">
 
-    <!-- Team picker: ALL, five crests around the selected team, and arrows to step through -->
+    <!-- Team picker: ALL, five crests around the selected team, arrows to step through -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,29 +20,29 @@
         <TextView
             android:id="@+id/w_all"
             android:layout_width="wrap_content"
-            android:layout_height="28dp"
+            android:layout_height="32dp"
             android:background="@drawable/chip"
             android:gravity="center"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:text="ALL"
             android:textColor="@color/txt"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/w_prev"
             android:layout_width="30dp"
-            android:layout_height="40dp"
+            android:layout_height="46dp"
             android:gravity="center"
             android:text="‹"
             android:textColor="@color/accent"
-            android:textSize="24sp" />
+            android:textSize="28sp" />
 
         <FrameLayout
             android:id="@+id/w_s0"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="46dp"
             android:layout_weight="1">
 
             <TextView
@@ -52,21 +52,21 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/txt2"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/w_c0"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="6dp"
+                android:padding="7dp"
                 android:scaleType="fitCenter" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/w_s1"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="46dp"
             android:layout_weight="1">
 
             <TextView
@@ -76,21 +76,21 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/txt2"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/w_c1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="6dp"
+                android:padding="7dp"
                 android:scaleType="fitCenter" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/w_s2"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="46dp"
             android:layout_weight="1">
 
             <TextView
@@ -100,21 +100,21 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/txt2"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/w_c2"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="6dp"
+                android:padding="7dp"
                 android:scaleType="fitCenter" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/w_s3"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="46dp"
             android:layout_weight="1">
 
             <TextView
@@ -124,21 +124,21 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/txt2"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/w_c3"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="6dp"
+                android:padding="7dp"
                 android:scaleType="fitCenter" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/w_s4"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="46dp"
             android:layout_weight="1">
 
             <TextView
@@ -148,64 +148,170 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/txt2"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/w_c4"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="6dp"
+                android:padding="7dp"
                 android:scaleType="fitCenter" />
         </FrameLayout>
 
         <TextView
             android:id="@+id/w_next"
             android:layout_width="30dp"
-            android:layout_height="40dp"
+            android:layout_height="46dp"
             android:gravity="center"
             android:text="›"
             android:textColor="@color/accent"
-            android:textSize="24sp" />
+            android:textSize="28sp" />
     </LinearLayout>
 
+    <!-- Selected team: crest, name, what is next, recent form -->
     <LinearLayout
+        android:id="@+id/w_hero"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="7dp"
+        android:background="@drawable/hero_bg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="4dp"
-        android:paddingTop="2dp"
-        android:paddingBottom="6dp">
+        android:paddingStart="12dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="9dp">
 
-        <TextView
-            android:id="@+id/w_title"
+        <ImageView
+            android:id="@+id/w_hero_crest"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="10dp"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:ellipsize="end"
-            android:singleLine="true"
-            android:text="@string/app_name"
-            android:textColor="@color/txt"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/w_updated"
+            <TextView
+                android:id="@+id/w_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="@string/app_name"
+                android:textColor="@color/txt"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="@color/txt2"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/txt2"
-            android:textSize="11sp" />
+            android:gravity="end"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/w_refresh"
-            android:layout_width="34dp"
-            android:layout_height="26dp"
-            android:gravity="center"
-            android:text="↻"
-            android:textColor="@color/accent"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            <LinearLayout
+                android:id="@+id/w_form"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingEnd="6dp">
+
+                <TextView
+                    android:id="@+id/w_f0"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_marginStart="3dp"
+                    android:background="@drawable/badge_draw"
+                    android:gravity="center"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/w_f1"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_marginStart="3dp"
+                    android:background="@drawable/badge_draw"
+                    android:gravity="center"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/w_f2"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_marginStart="3dp"
+                    android:background="@drawable/badge_draw"
+                    android:gravity="center"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/w_f3"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_marginStart="3dp"
+                    android:background="@drawable/badge_draw"
+                    android:gravity="center"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/w_f4"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_marginStart="3dp"
+                    android:background="@drawable/badge_draw"
+                    android:gravity="center"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/w_updated"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/txt2"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/w_refresh"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:text="↻"
+                    android:textColor="@color/accent"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
     <ListView
@@ -213,7 +319,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:divider="@android:color/transparent"
-        android:dividerHeight="5dp"
+        android:dividerHeight="6dp"
         android:scrollbars="none" />
 
     <TextView
@@ -224,5 +330,5 @@
         android:padding="16dp"
         android:text="@string/empty"
         android:textColor="@color/txt2"
-        android:textSize="13sp" />
+        android:textSize="14sp" />
 </LinearLayout>

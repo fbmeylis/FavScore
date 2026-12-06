@@ -29,11 +29,6 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay" />
 
-        <provider
-            android:name=".LogoProvider"
-            android:authorities="com.fbmeylis.favscore.logos"
-            android:exported="true" />
-
         <receiver
             android:name=".ScoreWidget"
             android:exported="true"

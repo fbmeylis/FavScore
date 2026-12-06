@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="bg">#FF101216</color>
-    <color name="widget_bg">#F2101216</color>
+    <color name="widget_bg">#FF101216</color>
     <color name="card">#FF1C1F26</color>
+    <color name="hero">#FF1B2A4A</color>
     <color name="txt">#FFF2F4F8</color>
     <color name="txt2">#FF9AA3B2</color>
     <color name="accent">#FF6EA8FF</color>
+    <color name="on_accent">#FF0B1B3A</color>
 </resources>

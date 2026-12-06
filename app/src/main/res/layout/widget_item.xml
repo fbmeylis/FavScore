@@ -18,8 +18,8 @@
 
         <ImageView
             android:id="@+id/team_logo"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:layout_marginEnd="8dp"
             android:scaleType="fitCenter" />
 
@@ -31,7 +31,7 @@
             android:ellipsize="end"
             android:singleLine="true"
             android:textColor="@color/txt"
-            android:textSize="14sp"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
@@ -44,7 +44,7 @@
             android:paddingEnd="6dp"
             android:paddingBottom="1dp"
             android:textColor="#FFFFFFFF"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -58,17 +58,17 @@
 
         <TextView
             android:id="@+id/last_label"
-            android:layout_width="38dp"
+            android:layout_width="44dp"
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:textColor="@color/txt2"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/last_home_logo"
-            android:layout_width="17dp"
-            android:layout_height="17dp"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
             android:layout_marginEnd="4dp"
             android:scaleType="fitCenter" />
 
@@ -78,7 +78,7 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:textColor="@color/txt"
-            android:textSize="13sp" />
+            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/last_score"
@@ -88,7 +88,7 @@
             android:paddingEnd="7dp"
             android:singleLine="true"
             android:textColor="@color/txt"
-            android:textSize="14sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
 
         <TextView
@@ -97,12 +97,12 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:textColor="@color/txt"
-            android:textSize="13sp" />
+            android:textSize="15sp" />
 
         <ImageView
             android:id="@+id/last_away_logo"
-            android:layout_width="17dp"
-            android:layout_height="17dp"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
             android:layout_marginStart="4dp"
             android:scaleType="fitCenter" />
 
@@ -116,7 +116,7 @@
             android:paddingStart="6dp"
             android:singleLine="true"
             android:textColor="@color/txt2"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -129,18 +129,18 @@
 
         <TextView
             android:id="@+id/next_label"
-            android:layout_width="38dp"
+            android:layout_width="44dp"
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:text="NEXT"
             android:textColor="@color/accent"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/next_logo"
-            android:layout_width="17dp"
-            android:layout_height="17dp"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
             android:layout_marginEnd="4dp"
             android:scaleType="fitCenter" />
 
@@ -152,7 +152,7 @@
             android:ellipsize="end"
             android:singleLine="true"
             android:textColor="@color/txt"
-            android:textSize="13sp" />
+            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/next_info"
@@ -161,6 +161,6 @@
             android:paddingStart="6dp"
             android:singleLine="true"
             android:textColor="@color/txt2"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

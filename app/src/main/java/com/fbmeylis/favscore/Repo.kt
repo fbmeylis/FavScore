@@ -1,24 +1,17 @@
 package com.fbmeylis.favscore
 
-import android.content.ContentProvider
-import android.content.ContentValues
 import android.content.Context
-import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.net.Uri
-import android.os.ParcelFileDescriptor
 import android.util.LruCache
 import java.io.File
-import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 
 /** Team crests, downloaded once, shrunk and kept on disk. */
 object Logos {
-    private const val AUTHORITY = "com.fbmeylis.favscore.logos"
-    private val mem = LruCache<String, Bitmap>(120)
+    private val mem = LruCache<String, Bitmap>(240)
 
     fun file(ctx: Context, id: String): File {
         val dir = File(ctx.filesDir, "crests")
@@ -31,9 +24,6 @@ object Logos {
         val f = file(ctx, id)
         return f.exists() && f.length() > 0L
     }
-
-    /** Address the home screen uses to load a crest straight from this app (see LogoProvider). */
-    fun uri(id: String): Uri = Uri.parse("content://$AUTHORITY/$id.png")
 
     fun get(ctx: Context, id: String): Bitmap? {
         if (!has(ctx, id)) return null
@@ -80,33 +70,6 @@ object Logos {
             false
         }
     }
-}
-
-/** Read-only access to the saved crests, so the widget can show them by address. */
-class LogoProvider : ContentProvider() {
-    override fun onCreate(): Boolean = true
-
-    override fun getType(uri: Uri): String = "image/png"
-
-    override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
-        val id = (uri.lastPathSegment ?: "").removeSuffix(".png")
-        val ctx = context
-        if (ctx == null || id.isEmpty() || !id.all { it.isLetterOrDigit() }) throw FileNotFoundException(uri.toString())
-        val f = Logos.file(ctx, id)
-        if (!f.exists()) throw FileNotFoundException(uri.toString())
-        return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY)
-    }
-
-    override fun query(
-        uri: Uri, projection: Array<out String>?, selection: String?,
-        selectionArgs: Array<out String>?, sortOrder: String?
-    ): Cursor? = null
-
-    override fun insert(uri: Uri, values: ContentValues?): Uri? = null
-    override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?): Int = 0
-    override fun update(
-        uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?
-    ): Int = 0
 }
 
 object Repo {

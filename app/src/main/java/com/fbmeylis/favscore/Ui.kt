@@ -30,14 +30,13 @@ class RemoteBinder(private val ctx: Context, private val rv: RemoteViews) : Bind
     override fun show(id: Int, visible: Boolean) =
         rv.setViewVisibility(id, if (visible) View.VISIBLE else View.GONE)
 
-    // Crests are passed by address, never as bitmaps: bitmaps inside widget lists
-    // can end up attached to the wrong row on some launchers.
     override fun crest(id: Int, teamId: String) {
-        if (Logos.has(ctx, teamId)) {
-            rv.setViewVisibility(id, View.VISIBLE)
-            rv.setImageViewUri(id, Logos.uri(teamId))
-        } else {
+        val b = Logos.get(ctx, teamId)
+        if (b == null) {
             rv.setViewVisibility(id, View.INVISIBLE)
+        } else {
+            rv.setViewVisibility(id, View.VISIBLE)
+            rv.setImageViewBitmap(id, b)
         }
     }
 
@@ -206,13 +205,13 @@ object Ui {
         else -> "$a · $b"
     }
 
-    private fun scoreLine(m: Match): String {
+    fun scoreLine(m: Match): String {
         val base = "${m.home.score.ifBlank { "0" }} – ${m.away.score.ifBlank { "0" }}"
         return if (m.home.pens.isNotBlank() && m.away.pens.isNotBlank() && m.detail == "PEN")
             "$base (${m.home.pens}–${m.away.pens}p)" else base
     }
 
-    private fun outcome(team: Team, m: Match): String {
+    fun outcome(team: Team, m: Match): String {
         val h = m.home.score.toIntOrNull() ?: return ""
         val a = m.away.score.toIntOrNull() ?: return ""
         val mineIsHome = m.home.id == team.id || m.away.id != team.id
@@ -298,7 +297,7 @@ object Ui {
         return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(time))
     }
 
-    private fun futureWhen(ctx: Context, m: Match): String {
+    fun futureWhen(ctx: Context, m: Match): String {
         val day = futureDay(m)
         if (day.isEmpty() || !m.timeValid) return day
         return day + " " + clock(ctx, m.time)
