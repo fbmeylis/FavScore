@@ -1,5 +1,6 @@
 package com.fbmeylis.favscore
 
+import org.json.JSONArray
 import org.json.JSONObject
 
 data class Team(val id: String, val name: String, val abbr: String, val logo: String) {
@@ -63,12 +64,27 @@ data class Match(
     }
 }
 
-data class Board(val team: Team, val last: Match?, val live: Match?, val next: Match?) {
+data class Board(
+    val team: Team,
+    /** Finished matches, newest first. */
+    val results: List<Match>,
+    val live: Match?,
+    /** Upcoming matches, soonest first. */
+    val fixtures: List<Match>
+) {
+    val last: Match?
+        get() = results.firstOrNull { it.home.score.isNotBlank() && it.detail != "PPD" && it.detail != "CANC" }
+    val next: Match?
+        get() = fixtures.firstOrNull()
+
     fun toJson(): JSONObject {
         val o = JSONObject().put("team", team.toJson())
-        if (last != null) o.put("last", last.toJson())
+        val r = JSONArray()
+        results.forEach { r.put(it.toJson()) }
+        val f = JSONArray()
+        fixtures.forEach { f.put(it.toJson()) }
+        o.put("results", r).put("fixtures", f)
         if (live != null) o.put("live", live.toJson())
-        if (next != null) o.put("next", next.toJson())
         return o
     }
 
@@ -80,13 +96,22 @@ data class Board(val team: Team, val last: Match?, val live: Match?, val next: M
     }
 
     companion object {
+        fun empty(team: Team) = Board(team, emptyList(), null, emptyList())
+
+        private fun list(arr: JSONArray?): List<Match> {
+            if (arr == null) return emptyList()
+            val out = ArrayList<Match>()
+            for (i in 0 until arr.length()) Match.fromJson(arr.optJSONObject(i))?.let { out.add(it) }
+            return out
+        }
+
         fun fromJson(o: JSONObject): Board? {
             val t = o.optJSONObject("team") ?: return null
             return Board(
                 Team.fromJson(t),
-                Match.fromJson(o.optJSONObject("last")),
+                list(o.optJSONArray("results")),
                 Match.fromJson(o.optJSONObject("live")),
-                Match.fromJson(o.optJSONObject("next"))
+                list(o.optJSONArray("fixtures"))
             )
         }
 

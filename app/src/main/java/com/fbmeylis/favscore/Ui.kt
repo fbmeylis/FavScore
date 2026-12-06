@@ -1,7 +1,11 @@
 package com.fbmeylis.favscore
 
 import android.content.Context
-import android.graphics.Bitmap
+import android.graphics.Typeface
+import android.net.Uri
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.StyleSpan
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.ImageView
@@ -16,25 +20,29 @@ import java.util.Locale
 interface Binder {
     fun text(id: Int, s: CharSequence)
     fun show(id: Int, visible: Boolean)
-    fun image(id: Int, b: Bitmap?)
+    fun crest(id: Int, teamId: String)
     fun bg(id: Int, res: Int)
+    fun color(id: Int, argb: Int)
 }
 
-class RemoteBinder(private val rv: RemoteViews) : Binder {
+class RemoteBinder(private val ctx: Context, private val rv: RemoteViews) : Binder {
     override fun text(id: Int, s: CharSequence) = rv.setTextViewText(id, s)
     override fun show(id: Int, visible: Boolean) =
         rv.setViewVisibility(id, if (visible) View.VISIBLE else View.GONE)
 
-    override fun image(id: Int, b: Bitmap?) {
-        if (b == null) {
-            rv.setViewVisibility(id, View.GONE)
-        } else {
+    // Crests are passed by address, never as bitmaps: bitmaps inside widget lists
+    // can end up attached to the wrong row on some launchers.
+    override fun crest(id: Int, teamId: String) {
+        if (Logos.has(ctx, teamId)) {
             rv.setViewVisibility(id, View.VISIBLE)
-            rv.setImageViewBitmap(id, b)
+            rv.setImageViewUri(id, Logos.uri(teamId))
+        } else {
+            rv.setViewVisibility(id, View.INVISIBLE)
         }
     }
 
     override fun bg(id: Int, res: Int) = rv.setInt(id, "setBackgroundResource", res)
+    override fun color(id: Int, argb: Int) = rv.setTextColor(id, argb)
 }
 
 class ViewBinder(private val root: View) : Binder {
@@ -46,10 +54,11 @@ class ViewBinder(private val root: View) : Binder {
         root.findViewById<View>(id).visibility = if (visible) View.VISIBLE else View.GONE
     }
 
-    override fun image(id: Int, b: Bitmap?) {
+    override fun crest(id: Int, teamId: String) {
         val v = root.findViewById<ImageView>(id)
+        val b = Logos.get(root.context, teamId)
         if (b == null) {
-            v.visibility = View.GONE
+            v.visibility = View.INVISIBLE
         } else {
             v.visibility = View.VISIBLE
             v.setImageBitmap(b)
@@ -59,13 +68,17 @@ class ViewBinder(private val root: View) : Binder {
     override fun bg(id: Int, res: Int) {
         root.findViewById<View>(id).setBackgroundResource(res)
     }
+
+    override fun color(id: Int, argb: Int) {
+        root.findViewById<TextView>(id).setTextColor(argb)
+    }
 }
 
 object Ui {
     fun fill(ctx: Context, b: Board, to: Binder) {
         val team = b.team
         to.text(R.id.team_name, team.name)
-        to.image(R.id.team_logo, Logos.get(ctx, team.id))
+        to.crest(R.id.team_logo, team.id)
 
         // Top-right badge: LIVE, or the result of the last match
         val current = b.live ?: b.last
@@ -75,8 +88,8 @@ object Ui {
                 to.text(R.id.badge, "LIVE")
                 to.bg(R.id.badge, R.drawable.badge_live)
             }
-            b.last != null -> {
-                val r = outcome(team, b.last)
+            current != null -> {
+                val r = outcome(team, current!!)
                 to.show(R.id.badge, r.isNotEmpty())
                 to.text(R.id.badge, r)
                 to.bg(
@@ -94,8 +107,8 @@ object Ui {
         if (current != null) {
             to.show(R.id.row_last, true)
             to.text(R.id.last_label, current.detail.ifBlank { if (current.state == "in") "LIVE" else "FT" })
-            to.image(R.id.last_home_logo, Logos.get(ctx, current.home.id))
-            to.image(R.id.last_away_logo, Logos.get(ctx, current.away.id))
+            to.crest(R.id.last_home_logo, current.home.id)
+            to.crest(R.id.last_away_logo, current.away.id)
             to.text(R.id.last_home, current.home.abbr)
             to.text(R.id.last_away, current.away.abbr)
             to.text(R.id.last_score, scoreLine(current))
@@ -113,17 +126,79 @@ object Ui {
             val atHome = n.home.id == team.id || n.away.id != team.id
             val opp = if (atHome) n.away else n.home
             to.show(R.id.next_label, true)
-            to.image(R.id.next_logo, Logos.get(ctx, opp.id))
+            to.show(R.id.next_logo, true)
+            to.crest(R.id.next_logo, opp.id)
             to.text(R.id.next_text, (if (atHome) "vs " else "at ") + opp.name)
             to.text(R.id.next_info, join(shortLeague(n.league), futureWhen(ctx, n)))
         } else {
             to.show(R.id.next_label, b.live == null)
-            to.image(R.id.next_logo, null)
-            to.text(R.id.next_text, if (b.live != null) "" else if (b.last == null) "Loading…" else "No fixture scheduled yet")
+            to.show(R.id.next_logo, false)
+            to.text(R.id.next_text, if (b.live != null) "" else if (current == null) "Loading…" else "No fixture scheduled yet")
             to.text(R.id.next_info, "")
             if (b.live != null) to.show(R.id.row_next, false)
         }
     }
+
+    /** One line of a team's fixture list: date and competition, both sides, score or kick-off time. */
+    fun fillMatch(ctx: Context, team: Team, m: Match, to: Binder) {
+        val upcoming = m.state == "pre"
+        to.text(R.id.m_day, if (upcoming) futureDay(m) else pastDay(m.time))
+        to.text(R.id.m_league, shortLeague(m.league))
+        to.crest(R.id.m_home_logo, m.home.id)
+        to.crest(R.id.m_away_logo, m.away.id)
+        to.text(R.id.m_home, emphasised(m.home.name, m.home.id == team.id))
+        to.text(R.id.m_away, emphasised(m.away.name, m.away.id == team.id))
+        to.text(R.id.m_home_score, if (upcoming) "" else m.home.score)
+        to.text(R.id.m_away_score, if (upcoming) "" else m.away.score)
+        val white = 0xFFFFFFFF.toInt()
+        when {
+            m.state == "in" -> {
+                to.text(R.id.m_right, m.detail.ifBlank { "LIVE" })
+                to.bg(R.id.m_right, R.drawable.badge_live)
+                to.color(R.id.m_right, white)
+            }
+            upcoming -> {
+                to.text(R.id.m_right, if (m.timeValid) clock(ctx, m.time) else "TBD")
+                to.bg(R.id.m_right, 0)
+                to.color(R.id.m_right, ctx.getColor(R.color.accent))
+            }
+            else -> {
+                val r = if (m.detail == "PPD" || m.detail == "CANC" || m.detail == "ABD") "" else outcome(team, m)
+                if (r.isEmpty()) {
+                    to.text(R.id.m_right, m.detail)
+                    to.bg(R.id.m_right, 0)
+                    to.color(R.id.m_right, ctx.getColor(R.color.txt2))
+                } else {
+                    to.text(R.id.m_right, if (m.detail == "PEN" || m.detail == "AET") "$r·${m.detail}" else r)
+                    to.bg(
+                        R.id.m_right, when (r) {
+                            "W" -> R.drawable.badge_win
+                            "L" -> R.drawable.badge_loss
+                            else -> R.drawable.badge_draw
+                        }
+                    )
+                    to.color(R.id.m_right, white)
+                }
+            }
+        }
+    }
+
+    private fun emphasised(name: String, strong: Boolean): CharSequence {
+        if (!strong) return name
+        val s = SpannableString(name)
+        s.setSpan(StyleSpan(Typeface.BOLD), 0, name.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        return s
+    }
+
+    /** What to type into Google to land on this match. */
+    fun searchQuery(m: Match): String {
+        val base = "${m.home.name} vs ${m.away.name}"
+        return if (m.state == "post" && m.time > 0L)
+            base + " " + SimpleDateFormat("d MMMM yyyy", Locale.ENGLISH).format(Date(m.time))
+        else base
+    }
+
+    fun searchUrl(m: Match): String = "https://www.google.com/search?q=" + Uri.encode(searchQuery(m))
 
     private fun join(a: String, b: String): String = when {
         a.isBlank() -> b
@@ -204,21 +279,29 @@ object Ui {
         }
     }
 
-    private fun futureWhen(ctx: Context, m: Match): String {
+    private fun futureDay(m: Match): String {
         if (m.time <= 0L) return ""
         val c = Calendar.getInstance().apply { timeInMillis = m.time }
         val today = Calendar.getInstance()
         val tomorrow = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, 1) }
         val inAWeek = m.time - System.currentTimeMillis() < 6 * 24 * 3600_000L
-        val day = when {
+        return when {
             sameDay(c, today) -> "Today"
             sameDay(c, tomorrow) -> "Tomorrow"
             inAWeek -> SimpleDateFormat("EEE", Locale.getDefault()).format(Date(m.time))
             else -> SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(m.time))
         }
-        if (!m.timeValid) return day
+    }
+
+    private fun clock(ctx: Context, time: Long): String {
         val pattern = if (DateFormat.is24HourFormat(ctx)) "HH:mm" else "h:mm a"
-        return day + " " + SimpleDateFormat(pattern, Locale.getDefault()).format(Date(m.time))
+        return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(time))
+    }
+
+    private fun futureWhen(ctx: Context, m: Match): String {
+        val day = futureDay(m)
+        if (day.isEmpty() || !m.timeValid) return day
+        return day + " " + clock(ctx, m.time)
     }
 
     fun updatedLabel(ctx: Context): String {

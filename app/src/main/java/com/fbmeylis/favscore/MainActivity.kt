@@ -62,7 +62,7 @@ class MainActivity : Activity() {
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     private fun render() {
-        val boards = Board.sorted(Store.boards(this))
+        val boards = Store.boards(this)
         val inflater = LayoutInflater.from(this)
         list.removeAllViews()
         for (b in boards) {
@@ -77,14 +77,25 @@ class MainActivity : Activity() {
             val card = inflater.inflate(R.layout.widget_item, row, false)
             card.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             Ui.fill(this, b, ViewBinder(card))
+            card.setOnClickListener { showMatches(b) }
             row.addView(card)
+
+            val up = TextView(this)
+            up.text = "↑"
+            up.textSize = 18f
+            up.gravity = Gravity.CENTER
+            up.setTextColor(getColor(R.color.accent))
+            up.setPadding(dp(12), dp(12), dp(6), dp(12))
+            up.contentDescription = "Move ${b.team.name} up"
+            up.setOnClickListener { moveUp(b.team) }
+            row.addView(up)
 
             val remove = TextView(this)
             remove.text = "✕"
             remove.textSize = 18f
             remove.gravity = Gravity.CENTER
             remove.setTextColor(getColor(R.color.txt2))
-            remove.setPadding(dp(12), dp(12), dp(4), dp(12))
+            remove.setPadding(dp(8), dp(12), dp(4), dp(12))
             remove.contentDescription = "Remove ${b.team.name}"
             remove.setOnClickListener { confirmRemove(b.team) }
             row.addView(remove)
@@ -191,6 +202,45 @@ class MainActivity : Activity() {
         render()
         ScoreWidget.updateAll(this)
         refresh()
+    }
+
+    private fun moveUp(team: Team) {
+        val teams = Store.teams(this).toMutableList()
+        val i = teams.indexOfFirst { it.id == team.id }
+        if (i <= 0) return
+        teams.removeAt(i)
+        teams.add(i - 1, team)
+        Store.saveTeams(this, teams)
+        render()
+        ScoreWidget.updateAll(this)
+    }
+
+    /** All known matches of one team; tapping one opens it in Google. */
+    private fun showMatches(b: Board) {
+        val matches = listOfNotNull(b.live) + b.fixtures + b.results
+        if (matches.isEmpty()) return
+        val day = java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault())
+        val lines = matches.map { m ->
+            val date = day.format(java.util.Date(m.time))
+            val mid = if (m.state == "pre") "vs" else "${m.home.score}–${m.away.score}"
+            val tag = if (m.state == "in") "  ·  LIVE ${m.detail}" else ""
+            "$date  ·  ${m.home.name} $mid ${m.away.name}$tag"
+        }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle(b.team.name)
+            .setItems(lines) { _, which ->
+                try {
+                    startActivity(
+                        android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse(Ui.searchUrl(matches[which]))
+                        )
+                    )
+                } catch (e: Exception) {
+                }
+            }
+            .setNegativeButton("Close", null)
+            .show()
     }
 
     private fun confirmRemove(team: Team) {

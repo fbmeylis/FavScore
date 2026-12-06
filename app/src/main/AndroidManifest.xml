@@ -21,6 +21,19 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".RouterActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <provider
+            android:name=".LogoProvider"
+            android:authorities="com.fbmeylis.favscore.logos"
+            android:exported="true" />
+
         <receiver
             android:name=".ScoreWidget"
             android:exported="true"

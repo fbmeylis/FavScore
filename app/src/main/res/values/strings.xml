@@ -6,5 +6,5 @@
     <string name="search_hint">Add a team, e.g. Galatasaray</string>
     <string name="search">Search</string>
     <string name="refresh">Refresh</string>
-    <string name="hint_widget">To add the widget: long-press the home screen → Widgets → FavScore. Tap ✕ on a team to remove it.</string>
+    <string name="hint_widget">Tap a team to see its matches. ↑ moves it earlier in the widget\'s team picker, ✕ removes it. To add the widget: long-press the home screen → Widgets → FavScore.</string>
 </resources>

@@ -42,7 +42,7 @@ object Store {
         }
         return teams(ctx).map { t ->
             val b = saved[t.id]
-            if (b != null) b.copy(team = t) else Board(t, null, null, null)
+            if (b != null) b.copy(team = t) else Board.empty(t)
         }
     }
 
@@ -55,4 +55,18 @@ object Store {
     }
 
     fun updated(ctx: Context): Long = prefs(ctx).getLong("updated", 0L)
+
+    /** Which team a given widget shows: a team id, or "all" for the overview. */
+    fun selection(ctx: Context, widgetId: Int): String =
+        prefs(ctx).getString("sel_$widgetId", null) ?: ALL
+
+    fun setSelection(ctx: Context, widgetId: Int, sel: String) {
+        prefs(ctx).edit().putString("sel_$widgetId", sel).apply()
+    }
+
+    fun clearSelection(ctx: Context, widgetId: Int) {
+        prefs(ctx).edit().remove("sel_$widgetId").apply()
+    }
+
+    const val ALL = "all"
 }
