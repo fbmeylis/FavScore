@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FavScore</string>
+    <string name="widget_desc">Scores and next matches for your favourite teams</string>
+    <string name="empty">No teams yet. Open FavScore to add your favourites.</string>
+    <string name="search_hint">Add a team, e.g. Galatasaray</string>
+    <string name="search">Search</string>
+    <string name="refresh">Refresh</string>
+    <string name="hint_widget">To add the widget: long-press the home screen → Widgets → FavScore. Tap ✕ on a team to remove it.</string>
+</resources>
