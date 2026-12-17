@@ -68,5 +68,12 @@ object Store {
         prefs(ctx).edit().remove("sel_$widgetId").apply()
     }
 
+    /** The team shown when the app itself is opened. */
+    fun appSelection(ctx: Context): String = prefs(ctx).getString("app_sel", null) ?: ALL
+
+    fun setAppSelection(ctx: Context, sel: String) {
+        prefs(ctx).edit().putString("app_sel", sel).apply()
+    }
+
     const val ALL = "all"
 }

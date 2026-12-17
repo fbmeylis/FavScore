@@ -6,13 +6,13 @@
     android:background="@drawable/card_bg"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
+    android:paddingStart="10dp"
     android:paddingTop="9dp"
-    android:paddingEnd="10dp"
+    android:paddingEnd="8dp"
     android:paddingBottom="9dp">
 
     <LinearLayout
-        android:layout_width="76dp"
+        android:layout_width="62dp"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
@@ -20,6 +20,7 @@
             android:id="@+id/m_day"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-condensed"
             android:singleLine="true"
             android:textColor="@color/txt"
             android:textSize="13sp"
@@ -63,20 +64,21 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:ellipsize="end"
+                    android:fontFamily="sans-serif-condensed"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="16sp" />
+                    android:textSize="17sp" />
 
                 <TextView
                     android:id="@+id/m_home_score"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minWidth="20dp"
+                    android:fontFamily="sans-serif-black"
                     android:gravity="end"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
+                    android:textSize="20sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -100,20 +102,21 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:ellipsize="end"
+                    android:fontFamily="sans-serif-condensed"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="16sp" />
+                    android:textSize="17sp" />
 
                 <TextView
                     android:id="@+id/m_away_score"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minWidth="20dp"
+                    android:fontFamily="sans-serif-black"
                     android:gravity="end"
                     android:singleLine="true"
                     android:textColor="@color/txt"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
+                    android:textSize="20sp" />
             </LinearLayout>
 
     </LinearLayout>
@@ -122,9 +125,10 @@
         android:id="@+id/m_right"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="8dp"
+        android:fontFamily="sans-serif-condensed"
         android:gravity="center"
-        android:minWidth="46dp"
+        android:minWidth="44dp"
         android:paddingStart="6dp"
         android:paddingTop="2dp"
         android:paddingEnd="6dp"

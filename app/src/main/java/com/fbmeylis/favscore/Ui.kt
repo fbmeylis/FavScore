@@ -74,67 +74,60 @@ class ViewBinder(private val root: View) : Binder {
 }
 
 object Ui {
-    fun fill(ctx: Context, b: Board, to: Binder) {
-        val team = b.team
-        to.text(R.id.team_name, team.name)
-        to.crest(R.id.team_logo, team.id)
+    private val FORM = intArrayOf(R.id.w_f0, R.id.w_f1, R.id.w_f2, R.id.w_f3, R.id.w_f4)
 
-        // Top-right badge: LIVE, or the result of the last match
-        val current = b.live ?: b.last
-        when {
-            b.live != null -> {
-                to.show(R.id.badge, true)
-                to.text(R.id.badge, "LIVE")
-                to.bg(R.id.badge, R.drawable.badge_live)
-            }
-            current != null -> {
-                val r = outcome(team, current!!)
-                to.show(R.id.badge, r.isNotEmpty())
-                to.text(R.id.badge, r)
-                to.bg(
-                    R.id.badge, when (r) {
-                        "W" -> R.drawable.badge_win
-                        "L" -> R.drawable.badge_loss
-                        else -> R.drawable.badge_draw
-                    }
-                )
-            }
-            else -> to.show(R.id.badge, false)
+    /** The banner: who is selected, what is next, and the last five results. board = null means "All". */
+    fun hero(ctx: Context, boards: List<Board>, board: Board?, to: Binder) {
+        if (board == null) {
+            to.show(R.id.w_hero_crest, false)
+            to.show(R.id.w_form, false)
+            to.text(R.id.w_title, "All my teams")
+            val live = boards.count { it.live != null }
+            val soonest = boards.mapNotNull { it.next }.minByOrNull { it.time }
+            to.text(
+                R.id.w_sub, when {
+                    boards.isEmpty() -> "Add a team to get started"
+                    live == 1 -> "1 team is playing now"
+                    live > 1 -> "$live teams are playing now"
+                    soonest != null -> "Next: ${soonest.home.abbr} v ${soonest.away.abbr}, ${futureWhen(ctx, soonest)}"
+                    else -> "${boards.size} teams"
+                }
+            )
+            return
         }
-
-        // Row 1: live score or last result
-        if (current != null) {
-            to.show(R.id.row_last, true)
-            to.text(R.id.last_label, current.detail.ifBlank { if (current.state == "in") "LIVE" else "FT" })
-            to.crest(R.id.last_home_logo, current.home.id)
-            to.crest(R.id.last_away_logo, current.away.id)
-            to.text(R.id.last_home, current.home.abbr)
-            to.text(R.id.last_away, current.away.abbr)
-            to.text(R.id.last_score, scoreLine(current))
-            val league = shortLeague(current.league)
-            val info = if (current.state == "in") league else join(league, pastDay(current.time))
-            to.text(R.id.last_info, info)
-        } else {
-            to.show(R.id.row_last, false)
-        }
-
-        // Row 2: next match
-        val n = b.next
-        to.show(R.id.row_next, true)
-        if (n != null) {
-            val atHome = n.home.id == team.id || n.away.id != team.id
-            val opp = if (atHome) n.away else n.home
-            to.show(R.id.next_label, true)
-            to.show(R.id.next_logo, true)
-            to.crest(R.id.next_logo, opp.id)
-            to.text(R.id.next_text, (if (atHome) "vs " else "at ") + opp.name)
-            to.text(R.id.next_info, join(shortLeague(n.league), futureWhen(ctx, n)))
-        } else {
-            to.show(R.id.next_label, b.live == null)
-            to.show(R.id.next_logo, false)
-            to.text(R.id.next_text, if (b.live != null) "" else if (current == null) "Loading…" else "No fixture scheduled yet")
-            to.text(R.id.next_info, "")
-            if (b.live != null) to.show(R.id.row_next, false)
+        val t = board.team
+        to.show(R.id.w_hero_crest, true)
+        to.crest(R.id.w_hero_crest, t.id)
+        to.text(R.id.w_title, t.name)
+        val live = board.live
+        val next = board.next
+        to.text(
+            R.id.w_sub, when {
+                live != null -> "Live ${live.detail}: ${live.home.abbr} ${scoreLine(live)} ${live.away.abbr}"
+                next != null -> {
+                    val home = next.home.id == t.id || next.away.id != t.id
+                    val opp = if (home) next.away else next.home
+                    (if (home) "vs " else "at ") + opp.name + ", " + futureWhen(ctx, next)
+                }
+                board.results.isEmpty() -> "Loading matches…"
+                else -> "No upcoming match scheduled yet"
+            }
+        )
+        // Form: the last five results, oldest on the left.
+        val form = board.results.map { outcome(t, it) }.filter { it.isNotEmpty() }.take(FORM.size).reversed()
+        to.show(R.id.w_form, form.isNotEmpty())
+        for (i in FORM.indices) {
+            val r = form.getOrNull(i)
+            to.show(FORM[i], r != null)
+            if (r == null) continue
+            to.text(FORM[i], r)
+            to.bg(
+                FORM[i], when (r) {
+                    "W" -> R.drawable.badge_win
+                    "L" -> R.drawable.badge_loss
+                    else -> R.drawable.badge_draw
+                }
+            )
         }
     }
 
